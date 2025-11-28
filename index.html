@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TopUp Saiprol — Free Fire</title>
+  <meta name="description" content="TopUp Saiprol - Top Up Diamond Free Fire cepat, aman. Order via WhatsApp, bayar lewat GoPay." />
+  <style>
+    :root{
+      --bg:#06070a; --card:#0d1116; --muted:#98a0b3; --accent:#1fa2ff; --gold:#ffbf00; --glass:rgba(255,255,255,0.03);
+      --radius:14px; --maxw:1100px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial;background:linear-gradient(180deg,#03040a,#071025);color:#e9f2ff;min-height:100vh}
+    .wrap{max-width:var(--maxw);margin:28px auto;padding:22px}
+
+    header{display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#6b8cff);display:flex;align-items:center;justify-content:center;font-weight:800;color:#061526}
+    h1{font-size:22px;margin:0}
+    .tag{color:var(--muted);font-size:13px}
+
+    main{display:grid;grid-template-columns:1fr 360px;gap:22px;margin-top:20px}
+
+    /* left */
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:var(--radius);box-shadow:0 8px 30px rgba(4,9,18,0.6);border:1px solid rgba(255,255,255,0.03)}
+    .hero{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .hero .title{font-size:20px;font-weight:700}
+    .hero .cta{display:flex;gap:10px}
+    .btn{background:linear-gradient(90deg,var(--accent),#6b8cff);color:#062033;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:700}
+
+    .price-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
+    .pkg{background:var(--card);padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);display:flex;flex-direction:column;gap:8px}
+    .pkg h3{margin:0;font-size:16px;color:var(--gold)}
+    .pkg .amount{font-size:18px;font-weight:800}
+    .pkg .buy{margin-top:6px;display:flex;gap:8px}
+
+    label{display:block;font-size:13px;color:var(--muted);margin-top:10px}
+    input[type=text],select{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+
+    /* right sidebar */
+    aside .card{position:sticky;top:22px}
+    .checkout-list{display:flex;flex-direction:column;gap:10px}
+    .summary{background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.01));padding:12px;border-radius:10px;border:1px dashed rgba(255,255,255,0.03)}
+    .muted{color:var(--muted);font-size:13px}
+
+    footer{text-align:center;color:var(--muted);margin-top:20px;font-size:13px}
+
+    @media (max-width:980px){main{grid-template-columns:1fr}aside .card{position:static}}
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">SS</div>
+        <div>
+          <h1>TopUp Saiprol</h1>
+          <div class="tag">Top Up Free Fire - Cepat • Aman • Harga Terbaik</div>
+        </div>
+      </div>
+      <div class="tag">WhatsApp: <strong>081991512923</strong> • GoPay: <strong>081991512923</strong></div>
+    </header>
+
+    <main>
+      <section>
+        <div class="card">
+          <div class="hero">
+            <div>
+              <div class="title">Pilih Paket Diamond Free Fire</div>
+              <div class="muted">Masukkan ID Game dan pilih paket. Checkout lewat WhatsApp & bayar lewat GoPay.</div>
+            </div>
+            <div class="cta">
+              <a class="btn" href="#prices">Lihat Paket</a>
+              <a class="btn" href="https://wa.me/6281991512923?text=Halo%20Admin%20TopUp%20Saiprol" target="_blank">Chat Admin</a>
+            </div>
+          </div>
+
+          <form id="orderForm">
+            <label for="uid">User ID (wajib)</label>
+            <input type="text" id="uid" placeholder="Contoh: 123456789" required>
+
+            <label for="server">Pilih Server</label>
+            <select id="server">
+              <option value="Auto">Auto</option>
+              <option value="Server1">Server 1</option>
+              <option value="Server2">Server 2</option>
+            </select>
+
+            <div id="prices" style="margin-top:14px">
+              <div class="price-grid">
+                <div class="pkg">
+                  <h3>20 DM</h3>
+                  <div class="amount">Rp 3.500</div>
+                  <div class="buy">
+                    <button type="button" class="btn" onclick="selectPkg('20 DM',3500)">Pilih</button>
+                    <button type="button" class="btn" onclick="buyNow('20 DM',3500)">Beli</button>
+                  </div>
+                </div>
+
+                <div class="pkg">
+                  <h3>50 DM</h3>
+                  <div class="amount">Rp 7.000</div>
+                  <div class="buy">
+                    <button type="button" class="btn" onclick="selectPkg('50 DM',7000)">Pilih</button>
+                    <button type="button" class="btn" onclick="buyNow('50 DM',7000)">Beli</button>
+                  </div>
+                </div>
+
+                <div class="pkg">
+                  <h3>70 DM</h3>
+                  <div class="amount">Rp 9.500</div>
+                  <div class="buy">
+                    <button type="button" class="btn" onclick="selectPkg('70 DM',9500)">Pilih</button>
+                    <button type="button" class="btn" onclick="buyNow('70 DM',9500)">Beli</button>
+                  </div>
+                </div>
+
+                <div class="pkg">
+                  <h3>100 DM</h3>
+                  <div class="amount">Rp 12.000</div>
+                  <div class="buy">
+                    <button type="button" class="btn" onclick="selectPkg('100 DM',12000)">Pilih</button>
+                    <button type="button" class="btn" onclick="buyNow('100 DM',12000)">Beli</button>
+                  </div>
+                </div>
+
+                <div class="pkg">
+                  <h3>140 DM</h3>
+                  <div class="amount">Rp 17.000</div>
+                  <div class="buy">
+                    <button type="button" class="btn" onclick="selectPkg('140 DM',17000)">Pilih</button>
+                    <button type="button" class="btn" onclick="buyNow('140 DM',17000)">Beli</button>
+                  </div>
+                </div>
+
+                <div class="pkg">
+                  <h3>200 DM</h3>
+                  <div class="amount">Rp 19.000</div>
+                  <div class="buy">
+                    <button type="button" class="btn" onclick="selectPkg('200 DM',19000)">Pilih</button>
+                    <button type="button" class="btn" onclick="buyNow('200 DM',19000)">Beli</button>
+                  </div>
+                </div>
+
+                <div class="pkg">
+                  <h3>355 DM</h3>
+                  <div class="amount">Rp 37.000</div>
+                  <div class="buy">
+                    <button type="button" class="btn" onclick="selectPkg('355 DM',37000)">Pilih</button>
+                    <button type="button" class="btn" onclick="buyNow('355 DM',37000)">Beli</button>
+                  </div>
+                </div>
+
+                <div class="pkg">
+                  <h3>500 DM</h3>
+                  <div class="amount">Rp 48.000</div>
+                  <div class="buy">
+                    <button type="button" class="btn" onclick="selectPkg('500 DM',48000)">Pilih</button>
+                    <button type="button" class="btn" onclick="buyNow('500 DM',48000)">Beli</button>
+                  </div>
+                </div>
+
+                <div class="pkg">
+                  <h3>720 DM</h3>
+                  <div class="amount">Rp 72.000</div>
+                  <div class="buy">
+                    <button type="button" class="btn" onclick="selectPkg('720 DM',72000)">Pilih</button>
+                    <button type="button" class="btn" onclick="buyNow('720 DM',72000)">Beli</button>
+                  </div>
+                </div>
+
+                <div class="pkg">
+                  <h3>1000 DM</h3>
+                  <div class="amount">Rp 120.000</div>
+                  <div class="buy">
+                    <button type="button" class="btn" onclick="selectPkg('1000 DM',120000)">Pilih</button>
+                    <button type="button" class="btn" onclick="buyNow('1000 DM',120000)">Beli</button>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <div style="margin-top:16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+              <div style="flex:1">
+                <label for="note">Catatan (opsional)</label>
+                <input type="text" id="note" placeholder="Contoh: Minta proses cepat / jam aktif">
+              </div>
+              <div>
+                <button type="button" class="btn" onclick="proceedOrder()">Lanjut ke Checkout</button>
+              </div>
+            </div>
+
+          </form>
+
+        </div>
+
+        <div style="margin-top:14px" class="card muted">
+          <strong>Catatan penting:</strong>
+          <ul>
+            <li>Pastikan <strong>User ID</strong> benar (wajib diisi) sebelum checkout.</li>
+            <li>Pembayaran diselesaikan via GoPay ke <strong>081991512923</strong> lalu konfirmasi via WhatsApp.</li>
+            <li>Pesanan diproses cepat setelah pembayaran dan konfirmasi diterima.</li>
+          </ul>
+        </div>
+
+      </section>
+
+      <aside>
+        <div class="card">
+          <h3>Ringkasan Pesanan</h3>
+          <div class="summary">
+            <div id="selPkg">Paket: -</div>
+            <div id="selPrice">Harga: -</div>
+            <div id="selUid">User ID: -</div>
+            <div id="selServer">Server: -</div>
+            <div id="selNote">Catatan: -</div>
+          </div>
+
+          <div style="margin-top:12px" class="checkout-list">
+            <button class="btn" onclick="checkoutViaWA()">Checkout via WhatsApp</button>
+            <button class="btn" onclick="showGopayInfo()">Bayar via GoPay</button>
+          </div>
+
+          <div style="margin-top:12px" class="muted">Admin / CS: <strong>081991512923</strong></div>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      &copy; 2025 TopUp Saiprol — Top Up Free Fire • Chat/Pay: 081991512923
+    </footer>
+
+<!-- =====================  TOPUP ALL GAMES SECTION  ===================== -->
+<section class="wrap" style="margin-top:30px">
+  <div class="card">
+    <h2 style="margin:0 0 10px 0;color:#1fa2ff;font-size:22px;font-weight:800">TopUp All Games & Platform</h2>
+    <div class="muted" style="margin-bottom:18px">Selain Free Fire, kini TopUp Saiprol menyediakan layanan top up untuk banyak game & platform lainnya.</div>
+
+    <div class="price-grid">
+
+      <div class="pkg">
+        <h3>Mobile Legends</h3>
+        <div class="amount">Diamond & Weekly Pass</div>
+        <div class="buy">
+          <button type="button" class="btn" onclick="buyOther('Mobile Legends')">Topup</button>
+        </div>
+      </div>
+
+      <div class="pkg">
+        <h3>PUBG Mobile</h3>
+        <div class="amount">UC & Royale Pass</div>
+        <div class="buy">
+          <button type="button" class="btn" onclick="buyOther('PUBG Mobile')">Topup</button>
+        </div>
+      </div>
+
+      <div class="pkg">
+        <h3>Call of Duty Mobile</h3>
+        <div class="amount">CP Recharge</div>
+        <div class="buy">
+          <button type="button" class="btn" onclick="buyOther('COD Mobile')">Topup</button>
+        </div>
+      </div>
+
+      <div class="pkg">
+        <h3>Genshin Impact</h3>
+        <div class="amount">Genesis Crystal</div>
+        <div class="buy">
+          <button type="button" class="btn" onclick="buyOther('Genshin Impact')">Topup</button>
+        </div>
+      </div>
+
+      <div class="pkg">
+        <h3>Steam Wallet</h3>
+        <div class="amount">10.000 – 1.000.000</div>
+        <div class="buy">
+          <button type="button" class="btn" onclick="buyOther('Steam Wallet')">Topup</button>
+        </div>
+      </div>
+
+      <div class="pkg">
+        <h3>PlayStation</h3>
+        <div class="amount">PSN Voucher</div>
+        <div class="buy">
+          <button type="button" class="btn" onclick="buyOther('PlayStation Store')">Topup</button>
+        </div>
+      </div>
+
+      <div class="pkg">
+        <h3>XBOX Giftcard</h3>
+        <div class="amount">Kode Digital</div>
+        <div class="buy">
+          <button type="button" class="btn" onclick="buyOther('XBOX')">Topup</button>
+        </div>
+      </div>
+
+      <div class="pkg">
+        <h3>Google Play</h3>
+        <div class="amount">Saldo GP</div>
+        <div class="buy">
+          <button type="button" class="btn" onclick="buyOther('Google Play')">Topup</button>
+        </div>
+      </div>
+
+      <div class="pkg">
+        <h3>iTunes / AppStore</h3>
+        <div class="amount">iOS Voucher</div>
+        <div class="buy">
+          <button type="button" class="btn" onclick="buyOther('App Store - iTunes')">Topup</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<script>
+function buyOther(game){
+  let uid = prompt(`Masukkan ID / Username untuk ${game}`);
+  if(!uid){alert('ID wajib diisi untuk proses topup!');return;}
+  window.open(`https://wa.me/6281991512923?text=Halo%20Admin%20Saya%20ingin%20TopUp%20${game}%20ID:%20${uid}`,"_blank");
+}
+</script>
+  </div>
+
+  <script>
+    // state
+    let selected = { pkg: null, price: 0 };
+    const waNumber = '6281991512923'; // WA (country code)
+    const gopayNumber = '081991512923';
+
+    function selectPkg(pkg, price){
+      selected.pkg = pkg; selected.price = price; updateSummary();
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+
+    function updateSummary(){
+      document.getElementById('selPkg').innerText = 'Paket: ' + (selected.pkg || '-');
+      document.getElementById('selPrice').innerText = 'Harga: ' + (selected.price? ('Rp ' + selected.price.toLocaleString()): '-');
+      document.getElementById('selUid').innerText = 'User ID: ' + (document.getElementById('uid').value || '-');
+      document.getElementById('selServer').innerText = 'Server: ' + (document.getElementById('server').value || '-');
+      document.getElementById('selNote').innerText = 'Catatan: ' + (document.getElementById('note').value || '-');
+    }
+
+    document.getElementById('uid').addEventListener('input', updateSummary);
+    document.getElementById('server').addEventListener('change', updateSummary);
+    document.getElementById('note').addEventListener('input', updateSummary);
+
+    function buyNow(pkg, price){
+      selectPkg(pkg, price);
+      proceedOrder();
+    }
+
+    function proceedOrder(){
+      const uid = document.getElementById('uid').value.trim();
+      if(!uid){
+        alert('User ID wajib diisi!');
+        document.getElementById('uid').focus();
+        return;
+      }
+      if(!selected.pkg){
+        alert('Silakan pilih paket diamond terlebih dahulu.');
+        return;
+      }
+      // show summary updated
+      updateSummary();
+      // scroll to aside
+      window.scrollTo({top:document.body.scrollHeight, behavior:'smooth'});
+      alert('Pesanan disiapkan. Pilih Checkout via WhatsApp atau Bayar via GoPay.');
+    }
+
+    function checkoutViaWA(){
+      const uid = document.getElementById('uid').value.trim();
+      if(!uid){ alert('User ID wajib diisi!'); document.getElementById('uid').focus(); return; }
+      if(!selected.pkg){ alert('Pilih paket diamond terlebih dahulu.'); return; }
+
+      const server = document.getElementById('server').value;
+      const note = document.getElementById('note').value.trim();
+      const pesan = `Halo Admin TopUp Saiprol%0A%0ASaya ingin order ${selected.pkg} - Rp ${selected.price}%0AUser ID: ${encodeURIComponent(uid)}%0AServer: ${encodeURIComponent(server)}%0ANote: ${encodeURIComponent(note)}%0A%0APembayaran via: GoPay (${gopayNumber})`;
+
+      const url = `https://wa.me/${waNumber}?text=${pesan}`;
+      window.open(url, '_blank');
+    }
+
+    function showGopayInfo(){
+      alert('Bayar via GoPay ke nomor: ' + gopayNumber + '\nSetelah membayar, silakan konfirmasi di WhatsApp.');
+    }
+
+    // initialize
+    updateSummary();
+  </script>
+
+<!-- KATEGORI ALL GAME 50+ -->
+<section class="container" id="allgame" style="background:#0a0f1a;padding:25px;border-radius:14px;">
+<div class="game-icons" style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px;">
+<div class="icon" style="width:55px;height:55px;border-radius:10px;background:linear-gradient(135deg,#00eaff,#0077ff);display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff;font-weight:bold;">BR</div>
+<div class="icon" style="width:55px;height:55px;border-radius:10px;background:linear-gradient(135deg,#ff00e0,#7900ff);display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff;font-weight:bold;">RPG</div>
+<div class="icon" style="width:55px;height:55px;border-radius:10px;background:linear-gradient(135deg,#ffba00,#ff7300);display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff;font-weight:bold;">FPS</div>
+<div class="icon" style="width:55px;height:55px;border-radius:10px;background:linear-gradient(135deg,#00ff95,#00c4ff);display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff;font-weight:bold;">MOBA</div>
+<div class="icon" style="width:55px;height:55px;border-radius:10px;background:linear-gradient(135deg,#ff004c,#9000ff);display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff;font-weight:bold;">ST</div>
+<div class="icon" style="width:55px;height:55px;border-radius:10px;background:linear-gradient(135deg,#2bff00,#00ffaa);display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff;font-weight:bold;">SCIFI</div>
+<div class="icon" style="width:55px;height:55px;border-radius:10px;background:linear-gradient(135deg,#ffe600,#ff2e2e);display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff;font-weight:bold;">RACE</div>
+<div class="icon" style="width:55px;height:55px;border-radius:10px;background:linear-gradient(135deg,#00ffe7,#008cff);display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff;font-weight:bold;">ANIME</div>
+<div class="icon" style="width:55px;height:55px;border-radius:10px;background:linear-gradient(135deg,#ff7a00,#ff00b3);display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff;font-weight:bold;">SBX</div>
+<div class="icon" style="width:55px;height:55px;border-radius:10px;background:linear-gradient(135deg,#00ff51,#00c3ff);display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff;font-weight:bold;">CAS</div>
+<div class="icon" style="width:55px;height:55px;border-radius:10px;background:linear-gradient(135deg,#ff006a,#8400ff);display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff;font-weight:bold;">STR</div>
+<div class="icon" style="width:55px;height:55px;border-radius:10px;background:linear-gradient(135deg,#00ffc3,#008fff);display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff;font-weight:bold;">SHOP</div>
+</div>
+<h2>TopUp All Game (50+ Pilihan)</h2>
+<p>Semua game populer tersedia, pembayaran WhatsApp & GoPay.</p>
+<div class="price-list">
+<div class="item"><span>PUBG UC</span><span>Mulai 7.000</span></div>
+<div class="item"><span>CODM CP</span><span>Mulai 7.500</span></div>
+<div class="item"><span>Valorant</span><span>Mulai 9.000</span></div>
+<div class="item"><span>Higgs Domino</span><span>6.500</span></div>
+<div class="item"><span>AOV</span><span>4.000</span></div>
+<div class="item"><span>Genshin Impact</span><span>10.000</span></div>
+<div class="item"><span>Roblox</span><span>12.000</span></div>
+<div class="item"><span>Steam Wallet</span><span>13.000</span></div>
+<div class="item"><span>FC Mobile</span><span>8.000</span></div>
+<div class="item"><span>Ragnarok X</span><span>7.200</span></div>
+<div class="item"><span>Lost Saga</span><span>5.500</span></div>
+<div class="item"><span>Clash Royale</span><span>5.500</span></div>
+<div class="item"><span>Clash of Clans</span><span>5.000</span></div>
+<div class="item"><span>Apex Legends</span><span>7.200</span></div>
+<div class="item"><span>Riot Store</span><span>125.000</span></div>
+<div class="item"><span>PS Store</span><span>140.000</span></div>
+<div class="item"><span>XBOX Credit</span><span>130.000</span></div>
+<div class="item"><span>Nintendo</span><span>130.000</span></div>
+<div class="item"><span>Stumble Guys</span><span>5.500</span></div>
+<div class="item"><span>Suika Game</span><span>40.000</span></div>
+<div class="item"><span>Football eFootball</span><span>7.500</span></div>
+<div class="item"><span>Dragon Raja</span><span>8.000</span></div>
+<div class="item"><span>Tower of Fantasy</span><span>9.000</span></div>
+<div class="item"><span>Honor of Kings</span><span>8.000</span></div>
+<div class="item"><span>FF, ML, PUBG, CODM dll</span><span>50+ List</span></div>
+</div>
+</section>
+</body>
+</html>
